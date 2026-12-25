@@ -41,3 +41,7 @@ The site asks Cloudinary for a smaller version automatically.
 ## Add the résumé
 
 Save it as `public/resume.pdf`. The menu link appears once the file exists.
+
+## Publish
+
+Push to `main` and Vercel updates https://raleighslack.com. Other branches get their own preview link.
