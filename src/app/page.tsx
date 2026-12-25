@@ -8,7 +8,7 @@ export default async function Home() {
   return (
     <>
       <h1 className="pt-2 pb-9 text-[1.0625rem] leading-relaxed tracking-normal sm:pb-12">
-        Computer Engineering student @ OSU
+        Computer Engineering Student @ OSU
       </h1>
 
       <section id="projects" className="scroll-mt-4 pb-14">

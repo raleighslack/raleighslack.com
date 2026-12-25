@@ -1,28 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { hasResume } from "@/lib/content";
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
-  subsets: ["latin"],
+// TeX Gyre Heros, a free Helvetica clone, trimmed to Latin text and common symbols.
+const heros = localFont({
+  src: [
+    { path: "../fonts/heros-regular.woff2", weight: "400" },
+    { path: "../fonts/heros-bold.woff2", weight: "700" },
+  ],
+  variable: "--font-heros",
 });
 
 export const metadata: Metadata = {
   title: { default: "Raleigh Slack", template: "%s | Raleigh Slack" },
-  description: "Computer Engineering student @ OSU. Circuit board and firmware projects, and a blog.",
+  description: "Computer Engineering Student @ OSU. Circuit board and firmware projects, and a blog.",
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#121212" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={schibsted.variable}>
+    <html lang="en" className={heros.variable}>
       <body className="mx-auto max-w-[47rem] px-5 pb-10 font-sans">
         <a
           href="#main"
-          className="absolute -left-[999px] z-10 bg-black px-4 py-2 focus:top-4 focus:left-4"
+          className="absolute -left-[999px] z-10 bg-surface px-4 py-2 focus:top-4 focus:left-4"
         >
           Skip to content
         </a>

@@ -3,14 +3,14 @@
 /*
  * Follows Material's dark theme guidance:
  * https://m2.material.io/design/color/dark-theme.html
- * Text is white at 87% and 60% over black. Raised surfaces are #121212 with a
+ * The background is #121212, with text in white at 87% and 60%. Raised surfaces add a
  * white overlay. Accents are light, desaturated tones, used sparingly.
  */
 @theme {
   --color-*: initial;
-  --color-black: #000000;
-  --color-ink: #dedede; /* high emphasis, 87% */
-  --color-muted: #999999; /* medium emphasis, 60% */
+  --color-surface: #121212;
+  --color-ink: #e0e0e0; /* high emphasis, 87% */
+  --color-muted: #a0a0a0; /* medium emphasis, 60% */
   --color-line: #2e2e2e; /* dividers, 12% over #121212 */
   --color-raised: #1e1e1e; /* 1dp surface, 5% over #121212 */
   --color-mask: #9bd1b5; /* primary, solder mask green: link underlines */
@@ -18,13 +18,13 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-heros), Helvetica, Arial, sans-serif;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background: var(--color-black);
+    background: var(--color-surface);
   }
   body {
     color: var(--color-ink);

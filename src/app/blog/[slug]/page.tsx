@@ -36,7 +36,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             {downloads.map(({ name, href, size }) => (
               <li key={name} className="border-t border-line">
                 <a href={href} download className="flex justify-between gap-4 py-3.5 no-underline">
-                  <span className="font-medium wrap-anywhere underline decoration-mask decoration-[1.5px]">
+                  <span className="wrap-anywhere underline decoration-mask decoration-[1.5px]">
                     {name}
                   </span>
                   <span className="whitespace-nowrap text-muted">{size}</span>
