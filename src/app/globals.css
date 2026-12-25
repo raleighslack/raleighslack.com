@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+ * Follows Material's dark theme guidance:
+ * https://m2.material.io/design/color/dark-theme.html
+ * Text is white at 87% and 60% over black. Raised surfaces are #121212 with a
+ * white overlay. Accents are light, desaturated tones, used sparingly.
+ */
+@theme {
+  --color-*: initial;
+  --color-black: #000000;
+  --color-ink: #dedede; /* high emphasis, 87% */
+  --color-muted: #999999; /* medium emphasis, 60% */
+  --color-line: #2e2e2e; /* dividers, 12% over #121212 */
+  --color-raised: #1e1e1e; /* 1dp surface, 5% over #121212 */
+  --color-mask: #9bd1b5; /* primary, solder mask green: link underlines */
+  --color-copper: #ebc0a0; /* secondary, exposed copper: hover and focus */
+}
+
+@theme inline {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-black);
+  }
+  body {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  a {
+    text-decoration: underline 1.5px var(--color-mask);
+    text-underline-offset: 0.25em;
+  }
+  a:hover {
+    color: var(--color-copper);
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-copper);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Everything Markdown can produce inside a post */
+@layer components {
+  .article > * + * {
+    margin-top: 1rem;
+  }
+  .article h2 {
+    margin-top: 2.25rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+  }
+  .article h3 {
+    margin-top: 1.75rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  .article ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .article ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  .article li + li {
+    margin-top: 0.25rem;
+  }
+  .article img {
+    border-radius: 6px;
+  }
+  .article blockquote {
+    border-left: 3px solid var(--color-line);
+    padding-left: 1rem;
+    color: var(--color-muted);
+  }
+  .article code {
+    background: var(--color-raised);
+    border-radius: 3px;
+    padding: 0.1em 0.3em;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .article pre {
+    background: var(--color-raised);
+    border-radius: 6px;
+    padding: 1rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  .article pre code {
+    background: none;
+    padding: 0;
+    overflow-wrap: normal;
+  }
+  .article table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .article th,
+  .article td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.5rem 1.25rem 0.5rem 0;
+    text-align: left;
+  }
+}

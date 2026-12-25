@@ -1,0 +1,43 @@
+import Image from "next/image";
+import { PostList } from "@/components/post-list";
+import { getPosts, getProjects } from "@/lib/content";
+
+export default async function Home() {
+  const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
+
+  return (
+    <>
+      <h1 className="pt-2 pb-9 text-[1.0625rem] leading-relaxed tracking-normal sm:pb-12">
+        Computer Engineering student @ OSU
+      </h1>
+
+      <section id="projects" className="scroll-mt-4 pb-14">
+        <h2 className="mb-5 text-[1.75rem] font-bold">Projects</h2>
+        <div className="space-y-12">
+          {projects.map(({ slug, title, link, image, alt, Content }, index) => (
+            <article key={slug}>
+              <Image
+                src={image}
+                alt={alt}
+                sizes="(min-width: 47rem) 712px, 100vw"
+                preload={index === 0}
+                className="h-auto w-full rounded-md"
+              />
+              <h3 className="mt-4 mb-2.5 text-[1.375rem] font-bold">
+                <a href={link}>{title}</a>
+              </h3>
+              <Content />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {posts.length > 0 && (
+        <section className="pb-14">
+          <h2 className="mb-5 text-[1.75rem] font-bold">Blog</h2>
+          <PostList posts={posts.slice(0, 5)} />
+        </section>
+      )}
+    </>
+  );
+}

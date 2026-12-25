@@ -1,0 +1,52 @@
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import Link from "next/link";
+import { hasResume } from "@/lib/content";
+import "./globals.css";
+
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: { default: "Raleigh Slack", template: "%s | Raleigh Slack" },
+  description: "Computer Engineering student @ OSU. Circuit board and firmware projects, and a blog.",
+};
+
+export const viewport: Viewport = { themeColor: "#000000" };
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={schibsted.variable}>
+      <body className="mx-auto max-w-[47rem] px-5 pb-10 font-sans">
+        <a
+          href="#main"
+          className="absolute -left-[999px] z-10 bg-black px-4 py-2 focus:top-4 focus:left-4"
+        >
+          Skip to content
+        </a>
+        <header className="flex flex-wrap items-baseline justify-between pt-5 sm:pt-7">
+          <Link
+            href="/"
+            className="text-[2rem] leading-tight font-bold tracking-[-0.025em] no-underline"
+          >
+            Raleigh Slack
+          </Link>
+          <nav aria-label="Main" className="-mx-2.5 flex *:p-2.5">
+            <Link href="/#projects">Projects</Link>
+            <Link href="/blog">Blog</Link>
+            <Link href="/about">About</Link>
+            {hasResume() && <a href="/resume.pdf">Résumé</a>}
+          </nav>
+        </header>
+        <main id="main">{children}</main>
+        <footer className="flex flex-wrap gap-x-6 border-t border-line pt-3 *:py-2">
+          <a href="https://github.com/raleighslack">GitHub</a>
+          <a href="https://www.linkedin.com/in/raleighslack/">LinkedIn</a>
+          <a href="mailto:raleighslack@gmail.com">Email</a>
+        </footer>
+      </body>
+    </html>
+  );
+}
