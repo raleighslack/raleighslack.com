@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "mdx"],
+  images: { loader: "custom", loaderFile: "./src/lib/cloudinary-loader.ts" },
   turbopack: {
     rules: {
       "*.css": {

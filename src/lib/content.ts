@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { MDXContent } from "mdx/types";
-import type { StaticImageData } from "next/image";
 
 const root = process.cwd();
 
@@ -22,7 +21,9 @@ export type Project = {
   title: string;
   order: number;
   link: string;
-  image: StaticImageData;
+  image: string;
+  width: number;
+  height: number;
   alt: string;
   Content: MDXContent;
 };
@@ -56,13 +57,9 @@ export async function getPost(slug: string) {
 export async function getProjects(): Promise<Project[]> {
   const projects = await Promise.all(
     slugs("projects").map(async (slug) => {
-      const { default: Content, frontmatter }: Module<
-        Omit<Project, "slug" | "Content" | "image"> & { image: string }
-      > = await import(`@/content/projects/${slug}.mdx`);
-      const { default: image }: { default: StaticImageData } = await import(
-        `@/images/${frontmatter.image}`
-      );
-      return { ...frontmatter, slug, image, Content };
+      const { default: Content, frontmatter }: Module<Omit<Project, "slug" | "Content">> =
+        await import(`@/content/projects/${slug}.mdx`);
+      return { ...frontmatter, slug, Content };
     }),
   );
   return projects.sort((a, b) => a.order - b.order);

@@ -14,10 +14,12 @@ export default async function Home() {
       <section id="projects" className="scroll-mt-4 pb-14">
         <h2 className="mb-5 text-[1.75rem] font-bold">Projects</h2>
         <div className="space-y-12">
-          {projects.map(({ slug, title, link, image, alt, Content }, index) => (
+          {projects.map(({ slug, title, link, image, width, height, alt, Content }, index) => (
             <article key={slug}>
               <Image
                 src={image}
+                width={width}
+                height={height}
                 alt={alt}
                 sizes="(min-width: 47rem) 712px, 100vw"
                 preload={index === 0}

@@ -30,7 +30,13 @@ Then open http://localhost:3000.
 
 ## Add a project
 
-Put a photo in `src/images/` and copy one of the files in `src/content/projects/`.
+Upload a photo to Cloudinary, then copy one of the files in `src/content/projects/`. Set `image` to
+the photo’s Cloudinary link, and `width` and `height` to the size in pixels that Cloudinary shows.
+
+## Add photos to a post
+
+Upload them to Cloudinary and use the link: `![What the photo shows](https://res.cloudinary.com/...)`.
+The site asks Cloudinary for a smaller version automatically.
 
 ## Add the résumé
 
