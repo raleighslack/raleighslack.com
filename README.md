@@ -11,6 +11,8 @@ npm run dev
 
 Then open http://localhost:3000.
 
+Before pushing, `npm run lint` and `npm run typecheck` catch most mistakes.
+
 ## Add a post
 
 1. Create `src/content/posts/my-post.mdx`. The file name becomes the address: `/blog/my-post`.
