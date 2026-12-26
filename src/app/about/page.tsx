@@ -19,8 +19,8 @@ export default function About() {
       </ul>
       <h2>Clubs</h2>
       <p>
-        I’m on Terrestrial Robotics at OSU, which builds a Mars rover for the University Rover
-        Challenge. Before that I was part of OSU’s AutoDrive Challenge II team.
+        I’m the software lead for Terrestrial Robotics at OSU, which builds a Mars rover for the
+        University Rover Challenge. Before that I was part of OSU’s AutoDrive Challenge II team.
       </p>
     </div>
   );
