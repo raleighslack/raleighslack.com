@@ -10,10 +10,10 @@ const components: MDXComponents = {
       src={cloudinaryLoader({ src, width: 1424 })}
       srcSet={
         src?.startsWith("https://res.cloudinary.com/")
-          ? [712, 1424].map((width) => `${cloudinaryLoader({ src, width })} ${width}w`).join(", ")
+          ? [712, 1080, 1424].map((width) => `${cloudinaryLoader({ src, width })} ${width}w`).join(", ")
           : undefined
       }
-      sizes="(min-width: 47rem) 712px, 100vw"
+      sizes="(min-width: 47rem) 712px, calc(100vw - 2.5rem)"
       alt={alt ?? ""}
       loading="lazy"
     />

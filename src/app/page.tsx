@@ -21,8 +21,9 @@ export default async function Home() {
                 width={width}
                 height={height}
                 alt={alt}
-                sizes="(min-width: 47rem) 712px, 100vw"
+                sizes="(min-width: 47rem) 712px, calc(100vw - 2.5rem)"
                 preload={index === 0}
+                fetchPriority={index === 0 ? "high" : undefined}
                 className="h-auto w-full rounded-md"
               />
               <h3 className="mt-4 mb-2.5 text-[1.375rem] font-bold">
