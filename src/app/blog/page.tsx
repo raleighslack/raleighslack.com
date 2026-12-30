@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { PostList } from "@/components/post-list";
 import { getPosts } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Blog" };
+export const metadata: Metadata = {
+  title: "Blog",
+  description: "Articles by Raleigh Slack, with files to download.",
+};
 
 export default async function Blog() {
   const posts = await getPosts();

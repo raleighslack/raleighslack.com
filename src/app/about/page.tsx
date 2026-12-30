@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Raleigh Slack studies Electrical and Computer Engineering at The Ohio State University, specializing in embedded systems.",
+};
 
 export default function About() {
   return (

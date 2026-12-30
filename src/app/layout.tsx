@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { hasResume } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // TeX Gyre Heros, a free Helvetica clone, trimmed to Latin text and common symbols.
@@ -14,8 +15,28 @@ const heros = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Raleigh Slack", template: "%s | Raleigh Slack" },
-  description: "Computer Engineering Student @ OSU. Circuit board and firmware projects, and a blog.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Raleigh Slack | Computer Engineering Student @ OSU",
+    template: "%s | Raleigh Slack",
+  },
+  description:
+    "Raleigh Slack is a computer engineering student at The Ohio State University who designs circuit boards and writes firmware. See projects and a blog.",
+  // "./" means each page names its own address as the main one.
+  alternates: { canonical: "./" },
+  // Link previews on LinkedIn, in messages and so on. Titles come from each page.
+  openGraph: {
+    type: "website",
+    siteName: "Raleigh Slack",
+    url: "./",
+    images: {
+      url: "https://res.cloudinary.com/dpzlzuysq/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1798237531/aeoexmfpnjdtbskmlesu.jpg",
+      width: 1200,
+      height: 630,
+      alt: "RaraTC, a circuit board designed by Raleigh Slack",
+    },
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#121212" };

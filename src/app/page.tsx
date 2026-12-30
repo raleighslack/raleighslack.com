@@ -1,12 +1,35 @@
 import Image from "next/image";
 import { PostList } from "@/components/post-list";
 import { getPosts, getProjects } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
+
+// Tells search engines who the site is about and which profiles belong to the same person.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Raleigh Slack", url: siteUrl },
+    {
+      "@type": "Person",
+      name: "Raleigh Slack",
+      url: siteUrl,
+      description: "Computer Engineering Student @ OSU",
+      affiliation: { "@type": "CollegeOrUniversity", name: "The Ohio State University" },
+      sameAs: ["https://github.com/raleighslack", "https://www.linkedin.com/in/raleighslack/"],
+    },
+  ],
+};
 
 export default async function Home() {
   const [projects, posts] = await Promise.all([getProjects(), getPosts()]);
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <h1 className="pt-2 pb-9 text-[1.0625rem] leading-relaxed tracking-normal sm:pb-12">
         Computer Engineering Student @ OSU
       </h1>
